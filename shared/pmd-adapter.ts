@@ -69,6 +69,7 @@ export function clearPMDTheme(): void {
 		if (value) root.style.setProperty(name, value);
 		else root.style.removeProperty(name);
 	}
+	root.classList.remove("pmd-dynamic");
 	previousStyles.delete(root);
 }
 
@@ -76,6 +77,7 @@ export function applyPMDToDOM(colors: Base16Palette): void {
 	const root = document.documentElement;
 	const previous = previousStyles.get(root) ?? new Map<string, string>();
 	previousStyles.set(root, previous);
+	root.classList.add("pmd-dynamic");
 	const set = (name: string, value: string) => {
 		if (!previous.has(name)) previous.set(name, root.style.getPropertyValue(name));
 		root.style.setProperty(name, value);
@@ -152,7 +154,7 @@ export function applyPMDToDOM(colors: Base16Palette): void {
 	set("--indicator-secondary", c("base02"));
 
 	// Input and select
-	set("--input-box-outline", c("base02"));
+	set("--input-box-outline", c("base0F"));
 	set("--select2-opt-group", c("base02"));
 
 	// Mute buttons

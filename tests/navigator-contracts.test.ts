@@ -16,7 +16,7 @@ import { PopoutDocumentSync } from "../editor/core/popout-document-sync";
 import { PromptPopout } from "../editor/core/prompt-popout";
 import { PromptFocusController } from "../editor/core/prompt-focus-controller";
 import { ColorConfig } from "../shared/color-config";
-import { applyPMDToDOM, pmdGenerateColors } from "../shared/pmd-adapter";
+import { applyPMDToDOM, clearPMDTheme, pmdGenerateColors } from "../shared/pmd-adapter";
 import type { CloseDecision, CommandReference, HostLease, LeaveDecision, PaneHost, PaneLifecycle, PaneRoute, SerializableValue } from "../editor/navigator/contracts";
 import { isSerializableValue, validateRetainedState } from "../editor/navigator/contracts";
 import { LegacyPromptPaneFactory } from "../editor/navigator/navigator-route-host";
@@ -1531,6 +1531,10 @@ describe("navigator shell", () => {
 		expect(active.getAttribute("aria-current")).toBe("page");
 		expect(getComputedStyle(active).backgroundColor).toBe("rgb(170, 187, 204)");
 		expect(getComputedStyle(active).color).toBe("rgb(1, 2, 3)");
+		expect(getComputedStyle(disabled).backgroundColor).toBe("rgb(2, 3, 4)");
+		expect(getComputedStyle(disabled).outlineStyle).toBe("solid");
+		expect(getComputedStyle(disabled).outlineWidth).toBe("2px");
+		clearPMDTheme();
 		const inactiveStyle = getComputedStyle(inactive);
 		const disabledStyle = getComputedStyle(disabled);
 		expect(disabled.disabled).toBeTrue();
@@ -1587,6 +1591,8 @@ describe("navigator shell", () => {
 		expect(getComputedStyle(category).backgroundColor).toBe("rgb(17, 34, 51)");
 		expect(getComputedStyle(preset).backgroundColor).toBe("rgb(17, 34, 51)");
 		expect(getComputedStyle(categoryItem).backgroundColor).toBe("rgb(34, 51, 68)");
+		expect(getComputedStyle(presetItem).padding).toBe("4px 8px");
+		clearPMDTheme();
 		expect(getComputedStyle(presetItem).padding).toBe("6px 12px");
 		expect(categoryItem.textContent).toContain("Presets:");
 		expect(presetItem.textContent).toContain("Position:");

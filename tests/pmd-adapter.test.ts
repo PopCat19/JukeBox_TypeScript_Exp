@@ -54,8 +54,10 @@ test("PMD restores existing root colors after multiple hue changes", () => {
 		for (const hue of [0, 345]) {
 			const { base16, tonic, fifthNote, channels } = pmdGenerateNumericPalette(hue);
 			applyPMDToDOM(base16);
+			expect(document.documentElement.classList.contains("pmd-dynamic")).toBeTrue();
 			for (const [name, value] of Object.entries({
 				"secondary-text": base16.base0F,
+				"input-box-outline": base16.base0F,
 				"disabled-note-primary": base16.base03,
 				"ui-widget-background": base16.base02,
 				tonic,
@@ -68,6 +70,7 @@ test("PMD restores existing root colors after multiple hue changes", () => {
 		}
 		style.setProperty("--unrelated", "blue");
 		clearPMDTheme();
+		expect(document.documentElement.classList.contains("pmd-dynamic")).toBeFalse();
 		expect(style.getPropertyValue("--secondary-text")).toBe("red");
 		expect(style.getPropertyValue("--unrelated")).toBe("blue");
 		expect(style.getPropertyValue("--pitch1-primary-note")).toBe("");

@@ -6,6 +6,7 @@
 // Extracted from style.ts. Uses BorderWidth from style-constants.
 
 import { BorderWidth } from "../../ui/style-constants";
+import { buildPMDControlsCSS } from "./pmd-controls";
 
 export function buildSharedUICSS(): string {
 	return `\
@@ -146,5 +147,6 @@ export function buildSharedUICSS(): string {
 	letter-spacing: 0.5px;
 	margin-bottom: 2px;
 }
+${buildPMDControlsCSS()}
 `;
 }
