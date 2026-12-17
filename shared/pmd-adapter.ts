@@ -155,7 +155,7 @@ export function applyPMDToDOM(colors: Base16Palette): void {
 	set("--indicator-secondary", c("base02"));
 
 	// Input and select
-	set("--input-box-outline", c("base0F"));
+	set("--input-box-outline", c("base02"));
 	set("--select2-opt-group", c("base02"));
 
 	// Mute buttons

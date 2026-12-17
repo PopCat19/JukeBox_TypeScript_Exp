@@ -1,13 +1,13 @@
 // PMD adapter
 //
-// Purpose: Check PMD swatches, musical overlays and theme cleanup without a sibling checkout.
+// Purpose: Check PMD swatches, field colors, musical overlays and theme cleanup without a sibling checkout.
 
 import { expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { Window } from "happy-dom";
 import { applyPMDToDOM, clearPMDTheme, pmdGenerateNumericPalette } from "../shared/pmd-adapter";
 
-// PMD 5fca20a2da1d2c8df26d65b39702b25bdfe77b81 generateSwatches: hash id + hex in Base16 order for hues 0..359.
+// PMD ecfb0171c3dba144b8bd3c347d04425e3ff8f884 generateSwatches: hash id + hex in Base16 order for hues 0..359.
 const fixtures = [
 	["dark", undefined, "1fd953569c0a64f8fee6eb6c7c4f936545a0de3871ef43cfbef1ffe4b6ae9da2"],
 	["dark", 0, "273b87edaa0657e32a09a0b5dceb71787cbaee0e5206d7a36bf8a238ed440933"],
@@ -51,13 +51,15 @@ test("PMD restores existing root colors after multiple hue changes", () => {
 	try {
 		const style = document.documentElement.style;
 		style.setProperty("--secondary-text", "red");
-		for (const hue of [0, 345]) {
-			const { base16, tonic, fifthNote, channels } = pmdGenerateNumericPalette(hue);
+		for (const [hue, dark] of [[0, true], [345, false]] as const) {
+			const { base16, tonic, fifthNote, channels } = pmdGenerateNumericPalette(hue, dark);
 			applyPMDToDOM(base16);
 			expect(document.documentElement.classList.contains("pmd-dynamic")).toBeTrue();
 			for (const [name, value] of Object.entries({
 				"secondary-text": base16.base0F,
-				"input-box-outline": base16.base0F,
+				"editor-background": base16.base00,
+				"input-box-outline": base16.base02,
+				"slider-track": base16.base02,
 				"slider-neutral": base16.base09,
 				"disabled-note-primary": base16.base03,
 				"ui-widget-background": base16.base02,

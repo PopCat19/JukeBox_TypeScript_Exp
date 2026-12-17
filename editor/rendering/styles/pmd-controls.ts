@@ -1,6 +1,6 @@
 // PMD Controls
 //
-// Purpose: Apply PMD dev 5fca20a2 control geometry and state colors only to the dynamic editor theme.
+// Purpose: Apply PMD dev ecfb0171 control geometry and state colors only to the dynamic editor theme.
 
 export function buildPMDControlsCSS(): string {
 	return `
@@ -95,7 +95,8 @@ export function buildPMDControlsCSS(): string {
 :root.pmd-dynamic .beepboxEditor input[type=number],
 :root.pmd-dynamic .beepboxEditor textarea {
 	box-sizing: border-box;
-	background: var(--editor-background);
+	/* The palette prompt sets a base02 fill inline, hiding the resting border. */
+	background-color: var(--editor-background) !important;
 	color: var(--primary-text);
 	border: 2px solid var(--input-box-outline);
 	border-radius: 8px;
