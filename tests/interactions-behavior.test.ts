@@ -22,7 +22,7 @@
 // tagged style injector. Repeated helper calls should leave one
 // data-jb-style="pmd-interactions" style tag in the mock document.
 
-import { afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
 
 // ---- Recorder types ----
 
@@ -211,10 +211,17 @@ function createMockDocument(): MockDocument {
 // ---- Install mock before module loads ----
 
 let mockDoc: MockDocument;
+let originalDocument: PropertyDescriptor | undefined;
 
 beforeAll(() => {
+	originalDocument = Object.getOwnPropertyDescriptor(globalThis, "document");
 	mockDoc = createMockDocument();
-	(globalThis as unknown as { document: MockDocument }).document = mockDoc;
+	Object.defineProperty(globalThis, "document", { configurable: true, writable: true, value: mockDoc });
+});
+
+afterAll(() => {
+	if (originalDocument) Object.defineProperty(globalThis, "document", originalDocument);
+	else Reflect.deleteProperty(globalThis, "document");
 });
 
 beforeEach(() => {
