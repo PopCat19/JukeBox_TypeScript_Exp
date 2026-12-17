@@ -25,13 +25,12 @@ export const PMD_DARK: PMDVariables = {
 	"0x": { l: 0.0, c: 0.0 },
 };
 
-// Compatibility palette for direct PMD consumers. The editor Theme and realtime
-// coordinator force PMD_DARK, but this export stays stable for palette tooling.
+// The editor forces dark mode. Palette tools also consume PMD light.
 export const PMD_LIGHT: PMDVariables = {
 	"100x": { l: 0.0, c: 0.0 },
 	"88x": { l: 0.28, c: 0.032 },
-	"80x": { l: 0.2, c: 0.032 },
-	"64x": { l: 0.36, c: 0.058 },
+	"80x": { l: 0.4, c: 0.032 },
+	"64x": { l: 0.4, c: 0.058 },
 	"8x": { l: 0.88, c: 0.056 },
 	"4x": { l: 0.92, c: 0.044 },
 	"0x": { l: 1.0, c: 0.0 },
@@ -61,10 +60,15 @@ export function bake(pmd: PMDVariables, fg: PMDVariable, alpha: number): PMDVari
 	return composite(pmd["0x"], fg, alpha);
 }
 
-export function getComputed(pmd: PMDVariables): { surface: PMDVariable; muted: PMDVariable } {
+export function getComputed(pmd: PMDVariables): {
+	surface: PMDVariable;
+	muted: PMDVariable;
+	disabled: PMDVariable;
+} {
 	return {
-		surface: composite(pmd["8x"], pmd["80x"], 0.08),
-		muted: composite(pmd["8x"], pmd["80x"], 0.48),
+		surface: composite(pmd["8x"], pmd["80x"], 0.12),
+		muted: composite(pmd["8x"], pmd["80x"], pmd["4x"].l > 0.5 ? 0.84 : 0.68),
+		disabled: composite(pmd["8x"], pmd["88x"], 0.4),
 	};
 }
 

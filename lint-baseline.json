@@ -1,7 +1,7 @@
 {
 	"version": 1,
 	"counts": {
-		"eslint": 4946,
+		"eslint": 4940,
 		"biome": 302
 	},
 	"groups": [
@@ -1158,7 +1158,7 @@
 		{
 			"key": "eslint:shared/color-config.ts",
 			"count": 82,
-			"hash": "ac7d67a9c5d08921605463e3f327509eafc6e322af63fd1c6729e6027c4e4bed"
+			"hash": "26b22b5a984fa53182364f973630cb46cb2f24cbe2bfc1979bb4324fc2e196c5"
 		},
 		{
 			"key": "eslint:shared/color-utils.ts",
@@ -1172,13 +1172,13 @@
 		},
 		{
 			"key": "eslint:shared/pmd-adapter.ts",
-			"count": 20,
-			"hash": "707b5be8540b7fe53d52d48292b063b822180b05b75009abf47ea03cd5598ddd"
+			"count": 14,
+			"hash": "850b87e19683c7b2ab46af38d10cc0b5f505da5c1b7ea1bbeff2917b47f7542b"
 		},
 		{
 			"key": "eslint:shared/pmd/base16.ts",
 			"count": 2,
-			"hash": "8d578250ba170b0ea8c9c5dd47b86be40974033b8190c8088aab3f2cd7838e30"
+			"hash": "53b6b703bfc8c94a3ba4cd75af3b2e02ce653485dc90f6d485f5951ef31c6e64"
 		},
 		{
 			"key": "eslint:shared/pmd/color.ts",

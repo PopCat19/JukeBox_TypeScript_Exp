@@ -174,6 +174,7 @@ All 12 types verified via encode→decode→type-preservation.
 
 | Source | Test file | Scope |
 |--------|-----------|-------|
+| `shared/pmd-adapter.ts`, `shared/pmd/base16.ts`, `shared/pmd/variables.ts` | `tests/pmd-adapter.test.ts` | Dark and light sweeps, accent lock, channel ramps, root cleanup |
 | `shared/pmd-hue.ts` | `tests/pmd-hue.test.ts` | Local clock mapping, arithmetic modulo, storage clamping, signed offsets, and next-minute delay |
 | `shared/color-utils.ts` | `tests/shared-utilities.test.ts` | parseCssColor, hslToRgb, oklchToHex, formatColorForTab, hexToRgb, rgbToHex, etc. |
 | `shared/pmd/color.ts` | `tests/shared-utilities.test.ts` | safeOklchToRgb, oklchToRgb |

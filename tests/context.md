@@ -36,6 +36,7 @@ Purpose: bun:test test files covering editor, synth, and shared modules.
 - `pattern-editor.test.ts`, Behavioral tests for note placement, wheel resizing and bent modulation lane preservation, cursor hit testing, and pattern order across URL and history round-trips
 - `loop-editor-contract.test.ts`, Structural contract tests for loop-editor.ts UI invariants (CSS class for disabled state, no inline opacity conflict) and song-editor.ts focus-steal listeners (mouseup blur buttons, keydown intercept Space on button/select)
 - `limiter-prompt.test.ts`, Behavioral, accessibility, transaction, lifecycle, and responsive CSS contracts for LimiterPrompt
+- `pmd-adapter.test.ts`, PMD swatch parity, musical overlays and theme cleanup
 - `pmd-hue.test.ts`, Pure hue migration plus page-global scheduling, wake events, atomic restore, forced-dark persistence, and cleanup
 - `theme-raster-redraw.test.ts`, Behavioral retained spectrum resize/recolor plus weak editor and prompt raster lifecycle coverage
 - `import-boundaries.test.ts`, Contract tests for cross-context import rules and import-cycle ratchet

@@ -10,8 +10,6 @@ import "../rendering/style";
 import { SliderNumWidget } from "./sliders/slider-num-widget";
 
 const { defaultTheme, themes } = ColorConfig;
-const rootStyle = document.documentElement.style;
-const initialRootStyle = rootStyle.cssText;
 const theme = HTML.select(
 	HTML.option({ value: defaultTheme }, "PMD Dynamic"),
 	...Object.keys(themes)
@@ -59,8 +57,6 @@ if (!main) throw new Error("Slider row preview requires a main element");
 main.append(controls, specimen);
 
 function updateTheme(): void {
-	// PMD writes inline variables on :root. Clear its previous values before applying a bundled theme.
-	rootStyle.cssText = initialRootStyle;
 	ColorConfig.setTheme(theme.value);
 }
 

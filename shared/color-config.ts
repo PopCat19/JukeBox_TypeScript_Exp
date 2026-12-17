@@ -10,7 +10,7 @@
 // Copyright (c) 2012-2022 John Nesky and contributing authors, distributed under the MIT license, see accompanying the LICENSE.md file.
 
 import { events } from "./events";
-import { applyPMDTheme } from "./pmd-adapter";
+import { applyPMDTheme, clearPMDTheme } from "./pmd-adapter";
 import {
 	clampPMDManualHue,
 	clockHue,
@@ -1064,6 +1064,7 @@ export class ColorConfig {
 			ColorConfig._renderedPMDDark = ColorConfig.pmdDark;
 			ColorConfig._styleElement.textContent = "";
 		} else {
+			clearPMDTheme();
 			let theme: string = ColorConfig.themes[resolvedName];
 			if (theme === undefined) theme = ColorConfig.defaultTheme;
 			ColorConfig._styleElement.textContent = theme;

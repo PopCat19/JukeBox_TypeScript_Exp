@@ -11,7 +11,7 @@ import { maxOklchChroma, rgbToHex } from "./color-utils";
 import type { Base16Palette, PMDVariables } from "./pmd";
 import { generatePalette, getPMD } from "./pmd";
 import { type RGB, safeOklchToRgb } from "./pmd/color";
-import { composite } from "./pmd/variables";
+import { PMD_LIGHT } from "./pmd/variables";
 
 export interface PMDColorSwatch {
 	readonly rgb: RGB;
@@ -59,10 +59,25 @@ export function pmdGenerateColors(
 	return generatePalette(hue, pmd, computed, lockHue, lockValue);
 }
 
+const previousStyles = new WeakMap<HTMLElement, Map<string, string>>();
+
+export function clearPMDTheme(): void {
+	const root = document.documentElement;
+	const previous = previousStyles.get(root);
+	if (!previous) return;
+	for (const [name, value] of previous) {
+		if (value) root.style.setProperty(name, value);
+		else root.style.removeProperty(name);
+	}
+	previousStyles.delete(root);
+}
+
 export function applyPMDToDOM(colors: Base16Palette): void {
 	const root = document.documentElement;
-
+	const previous = previousStyles.get(root) ?? new Map<string, string>();
+	previousStyles.set(root, previous);
 	const set = (name: string, value: string) => {
+		if (!previous.has(name)) previous.set(name, root.style.getPropertyValue(name));
 		root.style.setProperty(name, value);
 	};
 
@@ -74,19 +89,13 @@ export function applyPMDToDOM(colors: Base16Palette): void {
 		return `rgba(${col.rgb.r}, ${col.rgb.g}, ${col.rgb.b}, ${alpha})`;
 	};
 
-	// Pre-compute helpers for dimmed pattern-cell colors
-	const isLight =
-		colors.base00?.rgb &&
-		(0.299 * colors.base00.rgb.r + 0.587 * colors.base00.rgb.g + 0.114 * colors.base00.rgb.b) /
-			255 >
-			0.5;
+	const isLight = colors.base00.l > 0.5;
 	const { pmd } = getPMD(!isLight);
-	const primaryHue = colors.base0D?.hue ?? 260;
 
 	// Core UI
 	set("--editor-background", c("base00"));
 	set("--primary-text", c("base05"));
-	set("--secondary-text", c("base03"));
+	set("--secondary-text", c("base0F"));
 	set("--subtext", c("base04"));
 	set("--inverted-text", c("base00"));
 	set("--text-selection", withAlpha("base0D", 0.99));
@@ -98,7 +107,7 @@ export function applyPMDToDOM(colors: Base16Palette): void {
 
 	// Tab bar (joined pill tabs in prompts)
 	set("--tab-inactive-bg", c("base01"));
-	set("--tab-inactive-fg", c("base03"));
+	set("--tab-inactive-fg", c("base0F"));
 
 	// Prompt surfaces (inner widgets). The prompt itself uses
 	// --prompt-bg-color (base00 @ 48% alpha) + 24px backdrop blur.
@@ -121,21 +130,15 @@ export function applyPMDToDOM(colors: Base16Palette): void {
 	set("--base02-surface", c("base02"));
 	set("--base03-muted", c("base03"));
 
-	// Musical indicators — dim background-toned, using surface (base02 / 80×8%) luminance level
-	const surface = composite(pmd["8x"], pmd["80x"], 0.08);
-	const dimL = surface.l;
-	const dimC = surface.c * 1.5;
-	const dimHex = (hueOffset: number): string =>
-		rgbToHex(safeOklchToRgb(dimL, dimC, (primaryHue + hueOffset + 360) % 360));
-	set("--tonic", dimHex(290));
-	set("--fifth-note", dimHex(0));
+	const { tonic, fifthNote } = musicalIndicators(colors);
+	set("--tonic", tonic.hex);
+	set("--fifth-note", fifthNote.hex);
 
 	// Slider
 	set("--slider-track", c("base02"));
 
 	// Modulator colors
 	set("--multiplicative-mod-slider", c("base0E"));
-	set("--overwriting-mod-slider", c("base08"));
 	set("--overwriting-mod-slider", c("base08"));
 
 	// Piano keys (light/dark adaptive)
@@ -173,7 +176,7 @@ export function applyPMDToDOM(colors: Base16Palette): void {
 	set("--track-editor-bg-mod-dim", c("base00"));
 
 	// Mute editor
-	set("--mute-editor-text-dim", c("base03"));
+	set("--mute-editor-text-dim", c("base0F"));
 
 	// Tip and header text
 	set("--tip-text", c("base05"));
@@ -186,7 +189,7 @@ export function applyPMDToDOM(colors: Base16Palette): void {
 	// Typography
 	set("--font-family-input", "var(--font-family-mono)");
 
-	set("--mod-label-secondary-text", c("base03"));
+	set("--mod-label-secondary-text", c("base0F"));
 	set("--mod-label-primary-text", c("base05"));
 	set("--disabled-note-primary", c("base03"));
 	set("--disabled-note-secondary", withAlpha("base03", 0.5));
@@ -199,7 +202,15 @@ export function applyPMDToDOM(colors: Base16Palette): void {
 	set("--note-flash-secondary", withAlpha("base07", 0.47));
 
 	// Channel colors — map to PMD accent hues
-	applyChannelColors(root, pmd, colors);
+	applyChannelColors(set, pmd, colors);
+}
+
+function musicalIndicators(colors: Base16Palette) {
+	const { l, c } = colors.base02;
+	const hue = colors.base0D.hue ?? 260;
+	const dim = (offset: number) =>
+		makeSwatch(safeOklchToRgb(l, c * 1.5, (hue + offset + 360) % 360));
+	return { tonic: dim(290), fifthNote: dim(0) };
 }
 
 // Distribute n hues evenly around the 360° OKLCH hue circle with at least
@@ -224,6 +235,9 @@ export function computePMDChannelColors(
 	palette: Base16Palette,
 	counts: { pitch?: number; noise?: number; mod?: number } = {},
 ): PMDNumericChannelColors {
+	// Musical channel colors predate PMD's light foreground changes.
+	if (pmd === PMD_LIGHT)
+		pmd = { ...pmd, "80x": { l: 0.2, c: 0.032 }, "64x": { l: 0.36, c: 0.058 } };
 	const pitchCount = counts.pitch ?? PITCH_CHANNEL_COUNT;
 	const noiseCount = counts.noise ?? NOISE_CHANNEL_COUNT;
 	const modCount = counts.mod ?? MOD_CHANNEL_COUNT;
@@ -290,16 +304,8 @@ export function pmdGenerateNumericPalette(
 	lockValue: number = 0,
 ): PMDNumericPalette {
 	const base16 = pmdGenerateColors(hue, isDark, lockHue, lockValue);
-	const isLight =
-		base16.base00?.rgb !== undefined &&
-		(0.299 * base16.base00.rgb.r + 0.587 * base16.base00.rgb.g + 0.114 * base16.base00.rgb.b) /
-			255 >
-			0.5;
-	const { pmd } = getPMD(!isLight);
-	const primaryHue = base16.base0D?.hue ?? 260;
-	const surface = composite(pmd["8x"], pmd["80x"], 0.08);
-	const dimL = surface.l;
-	const dimC = surface.c * 1.5;
+	const isLight = !isDark;
+	const { pmd } = getPMD(isDark);
 
 	const packed: Record<string, number> = {};
 	for (const [key, color] of Object.entries(base16)) {
@@ -310,17 +316,16 @@ export function pmdGenerateNumericPalette(
 		base16,
 		isLight,
 		packed,
-		tonic: makeSwatch(safeOklchToRgb(dimL, dimC, (primaryHue + 290 + 360) % 360)),
-		fifthNote: makeSwatch(safeOklchToRgb(dimL, dimC, (primaryHue + 360) % 360)),
+		...musicalIndicators(base16),
 		channels: computePMDChannelColors(pmd, base16),
 	};
 }
 
-function applyChannelColors(root: HTMLElement, pmd: PMDVariables, palette: Base16Palette): void {
-	const set = (name: string, value: string) => {
-		root.style.setProperty(name, value);
-	};
-
+function applyChannelColors(
+	set: (name: string, value: string) => void,
+	pmd: PMDVariables,
+	palette: Base16Palette,
+): void {
 	const channelColors = computePMDChannelColors(pmd, palette);
 
 	channelColors.pitch.forEach((colors, i) => {
