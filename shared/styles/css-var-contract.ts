@@ -382,6 +382,13 @@ export const interactionStateCssVars = [
 	"--hover-color-accent",
 	"--hover-color-idle",
 	"--slider-track",
+	"--slider-neutral",
+	"--rail-value",
+	"--rail-left",
+	"--rail-right",
+	"--rail-leading",
+	"--rail-trailing",
+	"--rail-paint",
 	"--text-color-lit",
 	"--tip-text",
 ] as const;

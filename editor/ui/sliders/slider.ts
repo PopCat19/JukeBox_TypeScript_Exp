@@ -101,26 +101,31 @@ export class Slider {
 		// Track container: pills the outer edges, clips fill/track inside.
 		const trackLayer = div(
 			{
+				class: "rail-bar",
 				style: "position: absolute; top: 5px; left: 0; right: 0; height: 6px; overflow: hidden; border-radius: 999px;",
 			},
 			// Inactive track: positioned dynamically in _syncVisual to start at nearGap
 			// biome-ignore lint/suspicious/noAssignInExpressions: capture ref
 			(this._inactiveTrackDiv = div({
+				class: "rail-trailing",
 				style: "position: absolute; top: 0; bottom: 0; left: 0; width: 100%; background: var(--slider-track, var(--ui-widget-background, #444));",
 			})),
 			// Fill: always 100% wide, scaled via transform
 			// biome-ignore lint/suspicious/noAssignInExpressions: intentional — capture ref during DOM build
 			(this._fillDiv = div({
+				class: "rail-fill rail-leading",
 				style: "position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--cta-bg); transform-origin: left; transform: scaleX(0);",
 			})),
 		);
 
 		this._knobDiv = div({
+			class: "rail-knob",
 			style: "position: absolute; width: 4px; height: 100%; background: var(--cta-bg); border-radius: 999px; transform: translateX(-50%); pointer-events: none; z-index: 3;",
 		});
 
 		this._wrapperDiv = div(
 			{
+				class: "slider-rail rail-linear",
 				style: "width: 100%; min-width: 0; position: relative; height: 16px; cursor: pointer; user-select: none; touch-action: none;",
 			},
 			trackLayer,
@@ -134,36 +139,43 @@ export class Slider {
 
 		// Left track: pill at left edge, square at knob side
 		this._leftTrackDiv = div({
+			class: "rail-bar rail-leading",
 			style: "position: absolute; left: 0; top: 5px; width: 0; height: 6px; background: var(--slider-track, var(--ui-widget-background, #444)); border-radius: 999px 0 0 999px;",
 		});
 
 		// Right track: square at knob side, pill at right edge
 		this._rightTrackDiv = div({
+			class: "rail-bar rail-trailing",
 			style: "position: absolute; right: 0; top: 5px; width: 0; height: 6px; background: var(--slider-track, var(--ui-widget-background, #444)); border-radius: 0 999px 999px 0;",
 		});
 
 		// Left fill: pill at center (right), square at knob side (left)
 		this._leftFillDiv = div({
+			class: "rail-bar rail-fill rail-trailing",
 			style: "position: absolute; right: 50%; top: 5px; width: 0; height: 6px; background: var(--cta-bg); border-radius: 0 999px 999px 0;",
 		});
 
 		// Right fill: pill at center (left), square at knob side (right)
 		this._rightFillDiv = div({
+			class: "rail-bar rail-fill rail-leading",
 			style: "position: absolute; left: 50%; top: 5px; width: 0; height: 6px; background: var(--cta-bg); border-radius: 999px 0 0 999px;",
 		});
 
 		// Center reference line (replaces the old midTick:after pseudo-element)
 		this._centerLine = div({
+			class: "rail-neutral",
 			style: "position: absolute; left: 50%; width: 2px; height: 12px; background: var(--primary-text); border-radius: 999px; top: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 2;",
 		});
 
 		// Knob: absolutely positioned at the current value
 		this._knobDiv = div({
+			class: "rail-knob",
 			style: "position: absolute; width: 4px; height: 100%; background: var(--cta-bg); border-radius: 999px; transform: translateX(-50%); pointer-events: none; z-index: 3;",
 		});
 
 		this._wrapperDiv = div(
 			{
+				class: "slider-rail rail-delta",
 				style: "width: 100%; min-width: 0; position: relative; height: 16px; cursor: pointer; user-select: none; touch-action: none;",
 			},
 			this._leftTrackDiv,
@@ -198,7 +210,7 @@ export class Slider {
 	// ── Pointer / drag ──
 
 	private _onPointerDown = (e: PointerEvent): void => {
-		if (this._dragging) return;
+		if (this._dragging || this.input.disabled) return;
 		e.preventDefault();
 		this._wrapperDiv.setPointerCapture(e.pointerId);
 		this._dragging = true;
@@ -234,6 +246,7 @@ export class Slider {
 	private _syncVisual(): void {
 		const val = parseFloat(this.input.value) ?? this._min;
 		const frac = this._max > this._min ? (val - this._min) / (this._max - this._min) : 0;
+		this._wrapperDiv.style.setProperty("--rail-value", String(Math.max(0, Math.min(1, frac))));
 		const w = this._wrapperDiv.offsetWidth || 120;
 		const knobHalfPct = (2 / w) * 100;
 		const kClamped = Math.max(knobHalfPct, Math.min(100 - knobHalfPct, frac * 100));
@@ -290,7 +303,7 @@ export class Slider {
 	// ── Double-click reset ──
 
 	private _onDoubleClick = (): void => {
-		if (!this._doc?.prefs.doubleClickSliderReset) return;
+		if (this.input.disabled || !this._doc?.prefs.doubleClickSliderReset) return;
 		if (this._getChange == null) return;
 		const oldValue = this._value;
 		const newValue = this._defaultValue;

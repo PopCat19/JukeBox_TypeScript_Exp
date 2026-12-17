@@ -280,5 +280,84 @@ export function buildPMDControlsCSS(): string {
 	color: var(--editor-background) !important;
 	outline: none !important;
 }
+/* Scale the knob travel with the available width, including rows revealed after init. */
+:root.pmd-dynamic .beepboxEditor .slider-rail {
+	--rail-left: calc((100% - 4px) * var(--rail-value));
+	--rail-right: calc(100% - 4px - var(--rail-left));
+	--rail-leading: max(0px, var(--rail-left) - 4px, var(--rail-left) / 2);
+	--rail-trailing: max(0px, var(--rail-right) - 4px, var(--rail-right) / 2);
+	--rail-paint: var(--cta-bg);
+	height: 28px !important;
+}
+:root.pmd-dynamic .beepboxEditor .slider-rail:hover {
+	--rail-paint: var(--primary-text);
+}
+:root.pmd-dynamic .beepboxEditor input:focus-visible + .slider-rail {
+	--rail-paint: var(--hover-preview);
+}
+:root.pmd-dynamic .beepboxEditor .slider-rail:active {
+	--rail-paint: var(--cta-bg);
+}
+:root.pmd-dynamic .beepboxEditor input:disabled + .slider-rail {
+	--rail-paint: var(--base03-muted);
+	cursor: not-allowed !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-knob,
+:root.pmd-dynamic .beepboxEditor .rail-neutral,
+:root.pmd-dynamic .beepboxEditor .slider-rail .slider-mod-indicator {
+	top: 2px !important;
+	height: 24px !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-knob {
+	left: var(--rail-left) !important;
+	transform: none !important;
+	background: var(--rail-paint) !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-neutral {
+	transform: translateX(-50%) !important;
+	background: var(--slider-neutral) !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-bar {
+	top: 8px !important;
+	height: 12px !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-leading {
+	border-radius: 2048px 4px 4px 2048px !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-trailing {
+	border-radius: 4px 2048px 2048px 4px !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-fill {
+	background: var(--rail-paint) !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-linear .rail-fill {
+	width: var(--rail-leading) !important;
+	transform: none !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-linear .rail-trailing {
+	left: auto !important;
+	right: 0;
+	width: var(--rail-trailing) !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-delta .rail-leading {
+	width: min(50%, var(--rail-leading)) !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-delta .rail-trailing {
+	width: min(50%, var(--rail-trailing)) !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-delta .rail-fill.rail-leading {
+	width: max(0px, var(--rail-leading) - 50%) !important;
+}
+:root.pmd-dynamic .beepboxEditor .rail-delta .rail-fill.rail-trailing {
+	width: max(0px, var(--rail-trailing) - 50%) !important;
+}
+:root.pmd-dynamic .beepboxEditor .instrument-bar.toggle-group > button {
+	height: 28px !important;
+	font-size: 12px !important;
+}
+:root.pmd-dynamic .beepboxEditor .playback-volume-slider {
+	flex: 1 1 0 !important;
+	min-width: 0;
+}
 `;
 }

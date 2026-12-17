@@ -138,6 +138,7 @@ export function applyPMDToDOM(colors: Base16Palette): void {
 
 	// Slider
 	set("--slider-track", c("base02"));
+	set("--slider-neutral", c("base09"));
 
 	// Modulator colors
 	set("--multiplicative-mod-slider", c("base0E"));

@@ -30,6 +30,7 @@ const widthLabel = HTML.output();
 const state = HTML.select(
 	HTML.option({ value: "default" }, "Default"),
 	HTML.option({ value: "modulated" }, "Modulated"),
+	HTML.option({ value: "disabled" }, "Disabled"),
 );
 const gap = spacingPicker("gap");
 const padding = spacingPicker("padding");
@@ -70,6 +71,8 @@ const updateLayout = (): void => {
 
 state.addEventListener("change", () => {
 	const modulated = state.value === "modulated";
+	widget.slider.input.disabled = state.value === "disabled";
+	widget.inputBox.disabled = widget.slider.input.disabled;
 	widget.slider.container.classList.toggle("modSlider", modulated);
 	widget.inputBox.classList.toggle("modActive", modulated);
 });

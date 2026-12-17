@@ -31,4 +31,4 @@ Purpose: Reusable UI primitives, factory functions, design tokens, and interacti
 - `layout/`, Editor layout mode CSS grid configuration
 - `prompts/`, Prompt sub-components (pane, input row, info banner, instructions)
 - `rows/`, Selectable list rows and slider row layout variants
-- `sliders/`, Slider component with regular and delta-track variants
+- `sliders/`, Slider component with linear and centered PMD rails, modulation and numeric input binding

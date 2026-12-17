@@ -58,6 +58,7 @@ test("PMD restores existing root colors after multiple hue changes", () => {
 			for (const [name, value] of Object.entries({
 				"secondary-text": base16.base0F,
 				"input-box-outline": base16.base0F,
+				"slider-neutral": base16.base09,
 				"disabled-note-primary": base16.base03,
 				"ui-widget-background": base16.base02,
 				tonic,
