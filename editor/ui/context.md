@@ -11,7 +11,7 @@ Purpose: Reusable UI primitives, factory functions, design tokens, and interacti
 - `select-helpers.ts`, Shared DOM helpers for synchronizing HTMLSelectElement values
 - `style.ts`, Style composition helpers with token-based CSS shorthand functions. Includes form/control row helpers: controlRow, formLabel, formRow (CSS), formRowBetween (CSS), formRowEnd (CSS).
 - `style-constants.ts`, Standardized design tokens for UI spacing, sizing, typography, and animation. Includes FormRow token set for form/control row defaults.
-- `inline-slider-row.ts`, Reusable tempo-style inline slider + number input row layout
+- `inline-slider-row.ts`, Labels paired range and numeric inputs in the tempo-style row layout
 - `slider-row-preview.html`, Dev-only slider row preview page (`bun run dev:ui`)
 - `slider-row-preview.ts`, Mounts a slider row with live theme, width, state, and spacing controls
 - `tip-span.ts`, Styled span element for tooltip-style hints

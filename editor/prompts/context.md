@@ -40,4 +40,4 @@
 - `theme-prompt.ts`, Provides dialog for selecting editor color theme
 - `tip-prompt.ts`, Provides dialog displaying usage tips and keyboard shortcuts
 - `visual-loop-controls-handle.ts`, Draggable canvas handle for waveform loop point visualization
-- `visual-loop-controls-prompt.ts`, Provides dialog for configuring visual loop display and chip wave loop settings
+- `visual-loop-controls-prompt.ts`, Configures visual loop display, named viewport offset and chip wave loop settings

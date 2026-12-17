@@ -82,6 +82,8 @@ export class SliderNumWidget {
 		this.inputBox.min = String(min);
 		this.inputBox.max = String(max);
 		this._label.textContent = `${label}:`;
+		this.slider.input.setAttribute("aria-label", label);
+		this.inputBox.setAttribute("aria-label", label);
 	}
 
 	/** Sync both the slider visual and the input box text to a new value. */

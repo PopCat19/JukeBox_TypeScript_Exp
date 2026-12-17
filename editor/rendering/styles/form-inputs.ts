@@ -130,6 +130,39 @@ export function buildFormInputsCSS(): string {
 	touch-action: pan-y;
   position: relative;
 }
+.beepboxEditor .operatorRow.operator-details {
+	flex-direction: column;
+	align-items: stretch;
+	height: auto;
+}
+.beepboxEditor .operator-details > * {
+	min-width: 0;
+}
+.beepboxEditor .operator-pulse-pair {
+	flex: 1;
+	min-width: 0;
+}
+.beepboxEditor .operator-pulse-pair .slider-control {
+	flex: 1;
+	min-width: 0;
+}
+.beepboxEditor input[type=range].slider-input {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	opacity: 0;
+	pointer-events: none;
+}
+/* Theme and Limiter expose the decoded value on their focusable wrapper. */
+.beepboxEditor .slider-control[role=slider] > .slider-input {
+	display: none;
+}
+.beepboxEditor input[type=range]:focus-visible:not(.slider-input),
+.beepboxEditor .slider-input:focus-visible + .slider-rail {
+	outline: 2px solid var(--primary-text);
+	outline-offset: -2px;
+	border-radius: 4px;
+}
 .beepboxEditor input[type=range]:focus {
 	outline: none;
 }

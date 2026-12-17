@@ -224,7 +224,7 @@ export function buildPMDControlsCSS(): string {
 :root.pmd-dynamic .beepboxEditor .playback-volume-container {
 	min-width: 0;
 }
-:root.pmd-dynamic .beepboxEditor .operatorRow {
+:root.pmd-dynamic .beepboxEditor .operatorRow:not(.operator-details) {
 	height: var(--button-size);
 }
 :root.pmd-dynamic .beepboxEditor .instrument-bar > button {
@@ -292,6 +292,18 @@ export function buildPMDControlsCSS(): string {
 :root.pmd-dynamic .beepboxEditor .slider-rail:hover {
 	--rail-paint: var(--primary-text);
 }
+:root.pmd-dynamic .beepboxEditor .slider-control + input[type=number] {
+	margin-left: 8px !important;
+	flex-shrink: 0;
+}
+:root.pmd-dynamic .beepboxEditor .slider-control:has(+ input[type=number]) {
+	flex-shrink: 1 !important;
+	min-width: 0;
+}
+:root.pmd-dynamic .beepboxEditor .limiterSliderRow {
+	gap: 8px;
+}
+:root.pmd-dynamic .beepboxEditor .slider-control:focus-visible > .slider-rail,
 :root.pmd-dynamic .beepboxEditor input:focus-visible + .slider-rail {
 	--rail-paint: var(--hover-preview);
 }

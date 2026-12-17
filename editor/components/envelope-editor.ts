@@ -659,13 +659,14 @@ export class EnvelopeEditor {
 
 			// Create HTML structure for the dropdowns
 
-			// pitch settings
+			const envelopeName = `Envelope ${String(envelopeIndex + 1)}`;
 			const pitchStartNoteSlider: HTMLInputElement = HTML.input({
 				value: instrument.envelopes[envelopeIndex].pitchEnvelopeStart
 					? instrument.envelopes[envelopeIndex].pitchEnvelopeStart
 					: 0,
 				style: s(w(Sizing.inputMd), "margin-left:0px;"),
 				type: "range",
+				"aria-label": `${envelopeName} Pitch start`,
 				min: "0",
 				max: instrument.isNoiseInstrument ? Config.drumCount - 1 : Config.maxPitch,
 				step: "1",
@@ -690,6 +691,7 @@ export class EnvelopeEditor {
 						: Config.maxPitch,
 				style: s(w(Sizing.inputMd), "margin-left:0px;"),
 				type: "range",
+				"aria-label": `${envelopeName} Pitch end`,
 				min: "0",
 				max: instrument.isNoiseInstrument ? Config.drumCount - 1 : Config.maxPitch,
 				step: "1",
@@ -785,6 +787,7 @@ export class EnvelopeEditor {
 			const randomStepsSlider: HTMLInputElement = HTML.input({
 				value: instrument.envelopes[envelopeIndex].steps,
 				type: "range",
+				"aria-label": `${envelopeName} Random steps`,
 				min: 1,
 				max: Config.randomEnvelopeStepsMax,
 				step: 1,
@@ -802,6 +805,7 @@ export class EnvelopeEditor {
 			const randomSeedSlider: HTMLInputElement = HTML.input({
 				value: instrument.envelopes[envelopeIndex].seed,
 				type: "range",
+				"aria-label": `${envelopeName} Random seed`,
 				min: 1,
 				max: Config.randomEnvelopeSeedMax,
 				step: 1,
@@ -917,6 +921,7 @@ export class EnvelopeEditor {
 			const LFOStepsSlider: HTMLInputElement = HTML.input({
 				value: instrument.envelopes[envelopeIndex].steps,
 				type: "range",
+				"aria-label": `${envelopeName} LFO steps`,
 				min: 1,
 				max: Config.randomEnvelopeStepsMax,
 				step: 1,
@@ -1005,6 +1010,7 @@ export class EnvelopeEditor {
 					},
 					style: `margin: 0; width:${Sizing.inputMd}`,
 					type: "range",
+					"aria-label": `${envelopeName} Speed`,
 					min: 0,
 					max: Config.perEnvelopeSpeedIndices.length - 1,
 					value: EnvelopeEditor.convertIndexSpeed(
@@ -1065,6 +1071,7 @@ export class EnvelopeEditor {
 				HTML.input({
 					value: instrument.envelopes[envelopeIndex].perEnvelopeLowerBound,
 					type: "range",
+					"aria-label": `${envelopeName} Lower bound`,
 					min: Config.perEnvelopeBoundMin,
 					max: Config.perEnvelopeBoundMax,
 					step: 0.1,
@@ -1088,6 +1095,7 @@ export class EnvelopeEditor {
 				HTML.input({
 					value: instrument.envelopes[envelopeIndex].perEnvelopeUpperBound,
 					type: "range",
+					"aria-label": `${envelopeName} Upper bound`,
 					min: Config.perEnvelopeBoundMin,
 					max: Config.perEnvelopeBoundMax,
 					step: 0.1,

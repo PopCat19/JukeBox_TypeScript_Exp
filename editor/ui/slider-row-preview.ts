@@ -47,11 +47,6 @@ const controls = HTML.div(
 const widget = new SliderNumWidget(null, null, 0, 100, 60, "Pan:", undefined, { midTick: true });
 const sliderGroup = widget.slider.container.parentElement;
 if (!sliderGroup) throw new Error("Slider row preview requires a slider group");
-const defaultInputMargin = widget.inputBox.style.marginLeft;
-widget.inputBox.setAttribute("aria-label", "Pan");
-widget.slider.input.setAttribute("aria-label", "Pan slider");
-widget.slider.input.style.cssText =
-	"position: absolute; inset: 0; opacity: 0; pointer-events: none;";
 const specimen = HTML.div({ class: "beepboxEditor preview-specimen", tabindex: "-1" }, widget.row);
 const main = document.querySelector("main");
 if (!main) throw new Error("Slider row preview requires a main element");
@@ -64,8 +59,8 @@ function updateTheme(): void {
 const updateLayout = (): void => {
 	specimen.style.width = `${width.value}px`;
 	widthLabel.value = `${width.value} px`;
+	sliderGroup.classList.toggle("preview-gap-override", Boolean(gap.value));
 	sliderGroup.style.gap = gap.value ? `var(${gap.value})` : "";
-	widget.inputBox.style.marginLeft = gap.value ? "0" : defaultInputMargin;
 	widget.row.style.padding = padding.value ? `var(${padding.value})` : "";
 };
 

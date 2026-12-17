@@ -218,6 +218,7 @@ export class VisualLoopControlsPrompt extends BasePrompt {
 	);
 	private _viewportOffsetSlider: HTMLInputElement = input({
 		class: "loopControlsViewportSlider",
+		"aria-label": "Loop viewport offset",
 		type: "range",
 		min: "0",
 		max: "1",

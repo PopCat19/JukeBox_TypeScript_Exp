@@ -8,7 +8,7 @@ CSS-in-JS style definitions for the editor UI. Each file exports a CSS string (e
 - `base-widgets.ts`, CSS for editor base widget controls — layout-option, select, slider, checkbox
 - `editor-layout.ts`, CSS for editor layout components — instrument-bar, canvas, track area
 - `filter-editors.ts`, CSS for filter/chip editor components — filter canvas, chip canvas
-- `form-inputs.ts`, CSS for editor form input controls — text, number, checkbox, dropdown
+- `form-inputs.ts`, Form controls and keyboard focus for native and custom slider rails
 - `icon-buttons.ts`, CSS for editor icon button components — tip spans, volume speaker
 - `icon-symbols.ts`, CSS custom property declarations for editor icon SVGs (data URIs)
 - `navigator-panes.ts`, CSS for content-sized attached panes and independently sized detached Navigator pane domains

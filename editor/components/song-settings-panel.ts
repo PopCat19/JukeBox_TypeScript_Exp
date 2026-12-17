@@ -108,11 +108,13 @@ export class SongSettingsPanel {
 			500,
 			160,
 			{
+				title: "Tempo",
 				style: "margin: 0;",
 			},
 		);
 
 		this.tempoStepper = numberInput({
+			"aria-label": "Tempo",
 			style: "width: 4em; font-size: 80%; margin-left: 0.4em; vertical-align: middle;",
 			type: "number",
 			step: "1",

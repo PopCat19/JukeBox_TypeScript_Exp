@@ -56,8 +56,8 @@ export class Slider {
 		this._max = parseFloat(input.max) || 100;
 		this._midTick = midTick;
 
-		// Hide the native range input; the div-based visual takes over.
-		input.style.display = "none";
+		// Keep native range keyboard handling unless a prompt owns the slider role.
+		input.classList.add("slider-input");
 
 		this._modIndicator = div({
 			class: "slider-mod-indicator",
@@ -82,6 +82,7 @@ export class Slider {
 					this._wrapperDiv,
 				);
 
+		this.container.classList.add("slider-control");
 		this.container.dataset.devComponent = midTick ? "DeltaSlider" : "Slider";
 
 		input.addEventListener("input", this._whenInput);
@@ -191,6 +192,7 @@ export class Slider {
 	// ── Event handlers ──
 
 	private _whenInput = (): void => {
+		this._syncVisual();
 		if (!this._doc) return;
 		const continuingProspectiveChange: boolean = this._doc.lastChangeWas(this._change);
 		if (!continuingProspectiveChange) this._oldValue = this._value;
@@ -210,7 +212,7 @@ export class Slider {
 	// ── Pointer / drag ──
 
 	private _onPointerDown = (e: PointerEvent): void => {
-		if (this._dragging || this.input.disabled) return;
+		if (this._dragging || this.input.matches(":disabled")) return;
 		e.preventDefault();
 		this._wrapperDiv.setPointerCapture(e.pointerId);
 		this._dragging = true;
@@ -218,7 +220,7 @@ export class Slider {
 		this.input.dispatchEvent(new Event("input", { bubbles: true }));
 
 		const onMove = (ev: PointerEvent): void => {
-			if (!this._dragging) return;
+			if (!this._dragging || this.input.matches(":disabled")) return;
 			this._updateFromPointer(ev.clientX);
 			this.input.dispatchEvent(new Event("input", { bubbles: true }));
 		};
@@ -238,7 +240,6 @@ export class Slider {
 		const frac = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
 		const value = Math.round(this._min + frac * (this._max - this._min));
 		this.input.value = String(Math.max(this._min, Math.min(this._max, value)));
-		this._syncVisual();
 	}
 
 	// ── Visual sync ──
@@ -303,7 +304,7 @@ export class Slider {
 	// ── Double-click reset ──
 
 	private _onDoubleClick = (): void => {
-		if (this.input.disabled || !this._doc?.prefs.doubleClickSliderReset) return;
+		if (this.input.matches(":disabled") || !this._doc?.prefs.doubleClickSliderReset) return;
 		if (this._getChange == null) return;
 		const oldValue = this._value;
 		const newValue = this._defaultValue;

@@ -51,6 +51,7 @@ export function createColorPicker(parent: HTMLElement, options: ColorPickerOptio
 		style: "width: 100%; font-family: monospace; font-size: 12px;",
 	});
 	const alphaSlider: HTMLInputElement = input({
+		"aria-label": "Opacity",
 		type: "range",
 		min: "0",
 		max: "100",

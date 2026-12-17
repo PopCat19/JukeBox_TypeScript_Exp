@@ -92,6 +92,7 @@ export class PlaybackControls {
 		this.volumeSlider.container.classList.add("playback-volume-slider");
 
 		this.volumeInputBox = numberInput({
+			"aria-label": "Main volume",
 			class: "slider-num-input",
 			style: "width: 4em; font-size: 80%; margin-left: 0.4em; vertical-align: middle;",
 			type: "number",
@@ -107,8 +108,6 @@ export class PlaybackControls {
 			const clamped = Math.max(0, Math.min(75, Math.round(raw)));
 			this.volumeInputBox.value = String(clamped);
 			this.volumeSlider.input.value = String(clamped);
-			// Sync the custom slider visual (null getChange means _whenInput skips _syncVisual).
-			this.volumeSlider.updateValue(clamped);
 			this.volumeSlider.input.dispatchEvent(new Event("input", { bubbles: true }));
 			this.volumeSlider.input.dispatchEvent(new Event("change", { bubbles: true }));
 		});

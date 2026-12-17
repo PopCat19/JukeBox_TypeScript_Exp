@@ -18,7 +18,7 @@
 		{
 			"key": "biome:editor/components/playback-controls.ts",
 			"count": 1,
-			"hash": "03a407d0dc8d976678639c09e2f2862fec3256de103d4543dbf90fcdd6748e28"
+			"hash": "522ad61cef74b2aae9eb95096458046e7a3bebdcc13884c6a135f82aef0ecd94"
 		},
 		{
 			"key": "biome:editor/core/debug-tools.ts",
@@ -513,7 +513,7 @@
 		{
 			"key": "eslint:editor/components/envelope-editor.ts",
 			"count": 53,
-			"hash": "81cdec5ddf617cbf640dc659541cac293d75bb5b5ee582f9348985d583d83eaa"
+			"hash": "0e0bb6224481e86f6b26f75bf12ebedcea7a8c7ee2335cec5d397af947472ce4"
 		},
 		{
 			"key": "eslint:editor/components/fade-in-out-editor.ts",
@@ -578,7 +578,7 @@
 		{
 			"key": "eslint:editor/components/playback-controls.ts",
 			"count": 5,
-			"hash": "c43edf947d7f519f3e4ab509aaae87a03c8a69c8263d4a9d1ec4e1fb40941627"
+			"hash": "e95f5afa6c6d3dede99957035f3fe596c477c9d2908638984de8c513a2807201"
 		},
 		{
 			"key": "eslint:editor/components/settings-area.ts",
@@ -678,7 +678,7 @@
 		{
 			"key": "eslint:editor/core/fm-operator-setup.ts",
 			"count": 6,
-			"hash": "bef12fd6cae909afde9f1eb0b3057bc524624c41b6d0f0e7eb3383f4342dce13"
+			"hash": "76c9c54aa03dd2033d6f9d8bd010d0bcc4527d6c724b50bb0d62750cc831d64f"
 		},
 		{
 			"key": "eslint:editor/core/frame-scheduler.ts",
@@ -993,7 +993,7 @@
 		{
 			"key": "eslint:editor/prompts/visual-loop-controls-prompt.ts",
 			"count": 67,
-			"hash": "2f0e876f605ffc2f462e6dfb5b9f7ecefd0040993a0a817554e31642cf492bdf"
+			"hash": "b8db4914ab3eacc512cdf1b0842c211e79cf04dfdab632f3c667f7f72a406604"
 		},
 		{
 			"key": "eslint:editor/renderers/instrument-visibility.ts",
@@ -1093,7 +1093,7 @@
 		{
 			"key": "eslint:editor/ui/inputs/color-picker.ts",
 			"count": 10,
-			"hash": "0704feb2c4c08c7e7c1ac34d48002c0ad3ca756a173afc06fc1a5d3948f8db30"
+			"hash": "ccb6aee864b26befa59249ba8031925194358443533af07e59c16ac86ee37233"
 		},
 		{
 			"key": "eslint:editor/ui/inputs/input-box.ts",
@@ -1128,7 +1128,7 @@
 		{
 			"key": "eslint:editor/ui/sliders/slider.ts",
 			"count": 19,
-			"hash": "084bba1211f5705de3e27efbe35ed5f6ffe0079b58ce7632f71b301eaf44f1d2"
+			"hash": "a96bc50d5ec9d2617f8903d10ca6eca50f19df2cd73b436335d85e6253ac7cb9"
 		},
 		{
 			"key": "eslint:editor/ui/tip-span.ts",

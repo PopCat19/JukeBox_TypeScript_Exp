@@ -38,8 +38,15 @@ export function inlineSliderRow(
 	sliderContainer: HTMLElement,
 	inputBox: HTMLInputElement,
 	dropdown?: HTMLButtonElement,
+	name = label.trim().replace(/:$/, ""),
 ): HTMLDivElement {
 	const children: Array<HTMLElement | string> = [tipSpan(label, onClick)];
+
+	const range = sliderContainer.querySelector('input[type="range"]');
+	if (name) {
+		range?.setAttribute("aria-label", name);
+		inputBox.setAttribute("aria-label", name);
+	}
 
 	if (dropdown) {
 		children.push(dropdown);

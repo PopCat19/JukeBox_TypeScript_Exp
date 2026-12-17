@@ -2,12 +2,12 @@
 
 - `index.ts`, Barrel re-export of all editor UI components
 - `bar-scroll-bar.ts`, Renders and manages the horizontal bar navigation scrollbar
-- `playback-controls.ts`, Playback control buttons and volume visualization
+- `playback-controls.ts`, Playback buttons, main volume input and visualization
 - `channel-row.ts`, Renders individual channel rows in the track editor view
 - `command-palette.ts`, Runs shared commands from a transient compact keyboard-first palette
 - `editor-layout.ts`, Main editor layout composing pattern, track, and settings areas
 - `effects-panel.ts`, Audio effects controls (ring mod, granular, echo, phaser, compressor, comb flanger, etc.)
-- `envelope-editor.ts`, Renders envelope editor UI for instrument automation envelopes
+- `envelope-editor.ts`, Renders named envelope controls for instrument automation
 - `fade-in-out-editor.ts`, Renders editor UI for configuring instrument fade-in and fade-out envelopes
 - `filter-editor.ts`, Renders interactive EQ and note filter control point editor
 - `harmonics-editor.ts`, Renders interactive harmonics control point editor for waveform design
@@ -17,7 +17,7 @@
 - `menu-bar.ts`, File, Edit, and Preferences menu dropdowns
 - `mute-editor.ts`, Renders channel mute/solo controls in the track editor
 - `settings-area.ts`, Right-side settings panel combining song and instrument settings
-- `song-settings-panel.ts`, Song-level settings UI (scale, key, tempo, rhythm, EQ filter)
+- `song-settings-panel.ts`, Song settings with named tempo controls, scale, key, rhythm and EQ filter
 - `octave-scroll-bar.ts`, Renders vertical octave navigation scrollbar for the pattern editor
 - `pattern-area.ts`, Left-side pattern editor area with piano, editors, and octave scrollbar
 - `pattern-editor.ts`, Renders the main note editing canvas and handles note interaction

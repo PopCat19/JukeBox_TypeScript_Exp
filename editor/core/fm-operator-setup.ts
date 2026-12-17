@@ -22,7 +22,7 @@ import {
 	ChangeOperatorWaveform,
 } from "../changes";
 import type { SongDocument } from "../song-document";
-import { buildOptions, dropdownButton, numberInput, Slider } from "../ui";
+import { buildOptions, dropdownButton, inlineSliderRow, numberInput, Slider } from "../ui";
 
 const { div, select, span, input } = HTML;
 
@@ -87,6 +87,7 @@ export class FmOperatorSetup {
 		);
 		for (let i: number = 0; i < Config.operatorCount + 2; i++) {
 			const operatorIndex: number = i;
+			const operatorName = `Operator ${String(i + 1)}`;
 			const operatorNumber: HTMLDivElement = div(
 				{
 					style: `margin-right: 0px; color: ${ColorConfig.secondaryText};`,
@@ -105,6 +106,7 @@ export class FmOperatorSetup {
 					value: "0",
 					step: "1",
 					title: "Volume",
+					"aria-label": `${operatorName} Volume`,
 				}),
 				host.doc,
 				(oldValue: number, newValue: number) =>
@@ -112,6 +114,7 @@ export class FmOperatorSetup {
 				false,
 			);
 			const amplitudeInputBox: HTMLInputElement = numberInput({
+				"aria-label": `${operatorName} Volume`,
 				style: "width: 4em; font-size: 80%; margin-left: 0.4em; vertical-align: middle;",
 				type: "number",
 				step: "1",
@@ -157,6 +160,7 @@ export class FmOperatorSetup {
 					value: "0",
 					step: "1",
 					title: "Pulse Width",
+					"aria-label": `${operatorName} Pulse Width`,
 				}),
 				host.doc,
 				(oldValue: number, newValue: number) =>
@@ -164,6 +168,7 @@ export class FmOperatorSetup {
 				true,
 			);
 			const pulsewidthInputBox: HTMLInputElement = numberInput({
+				"aria-label": `${operatorName} Pulse Width`,
 				style: "width: 4em; font-size: 80%; margin-left: 0.4em; vertical-align: middle;",
 				type: "number",
 				step: "1",
@@ -185,7 +190,7 @@ export class FmOperatorSetup {
 			});
 			// Wrap pulsewidth slider + input so last-child rule targets wrapper, not bare input.
 			const pulsewidthWrapper = span(
-				{ style: "display: flex; align-items: center;" },
+				{ class: "operator-pulse-pair", style: "display: flex; align-items: center;" },
 				waveformPulsewidthSlider.container,
 				pulsewidthInputBox,
 			);
@@ -323,36 +328,28 @@ export class FmOperatorSetup {
 				adsrReleaseSlider.input.dispatchEvent(new Event("input", { bubbles: true }));
 				adsrReleaseSlider.input.dispatchEvent(new Event("change", { bubbles: true }));
 			});
-			// ADSR label row
-			const adsrLabelRow: HTMLDivElement = div(
-				{
-					class: "selectRow",
-					style: `color: ${ColorConfig.secondaryText}; font-size: 0.85em;`,
-				},
-				span({ style: "width: 3em;" }, "Atk"),
-				span({ style: "width: 3em;" }, "Dec"),
-				span({ style: "width: 3em;" }, "Sus"),
-				span({ style: "width: 3em;" }, "Rel"),
-			);
-			const adsrRow: HTMLDivElement = div(
-				{ class: "selectRow", style: "display: flex; align-items: center;" },
-				adsrAttackSlider.container,
-				adsrAttackInputBox,
-				adsrDecaySlider.container,
-				adsrDecayInputBox,
-				adsrSustainSlider.container,
-				adsrSustainInputBox,
-				adsrReleaseSlider.container,
-				adsrReleaseInputBox,
-			);
-			const adsrContainer: HTMLDivElement = div(
-				{ style: "display: none;" },
-				adsrLabelRow,
-				adsrRow,
-			);
+			// Four field pairs alone consume the full 192px column, leaving no rail travel.
+			const adsrContainer = div({ style: "display: none;" });
+			for (const [label, control, box] of [
+				["Attack", adsrAttackSlider, adsrAttackInputBox],
+				["Decay", adsrDecaySlider, adsrDecayInputBox],
+				["Sustain", adsrSustainSlider, adsrSustainInputBox],
+				["Release", adsrReleaseSlider, adsrReleaseInputBox],
+			] as const) {
+				adsrContainer.appendChild(
+					inlineSliderRow(
+						`${label}:`,
+						undefined,
+						control.container,
+						box,
+						undefined,
+						`${operatorName} ${label}`,
+					),
+				);
+			}
 			// ── Build dropdown group with waveform and ADSR ──
 			const waveformDropdownGroup: HTMLDivElement = div(
-				{ class: "operatorRow" },
+				{ class: "operatorRow operator-details" },
 				waveformDropdownRow,
 				adsrContainer,
 			);
