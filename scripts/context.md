@@ -10,6 +10,7 @@
 - `deploy_files.sh`, Assembles deployment directory with compiled assets and static files
 - `debugify.sh`, Renames compiled editor output to minified filename and plays alert beeps
 - `live-editor.sh`, Starts live development server with esbuild watch and auto-reload
+- `dev-ui.ts`, Serves the slider row preview on localhost with Bun hot reload
 - `check-input-staleness.ts`, Detects input binding inventory drift against source files
 - `generate-help-markdown.ts`, Generates help guide markdown from the input binding inventory
 - `verify-delete-module.sh`, Removes a module folder, runs build + tests, restores it to detect import coupling

@@ -35,13 +35,13 @@ export class SliderNumWidget {
 	private readonly _label: HTMLSpanElement;
 
 	constructor(
-		doc: SongDocument,
+		doc: SongDocument | null,
 		getChange: ((oldValue: number, newValue: number) => Change) | null,
 		min: number,
 		max: number,
 		value: number,
 		label: string,
-		onOpenPrompt: () => void,
+		onOpenPrompt: (() => void) | undefined,
 		options?: SliderNumWidgetOptions,
 	) {
 		this.slider = rangeSlider(doc, getChange, min, max, value, options);
@@ -65,7 +65,7 @@ export class SliderNumWidget {
 		this._label = this.row.querySelector(".tip") as HTMLSpanElement;
 
 		// Auto-wire input box change dispatch.
-		if (getChange && options?.getInstrumentValue) {
+		if (doc && getChange && options?.getInstrumentValue) {
 			this.inputBox.addEventListener("change", () => {
 				const raw = +this.inputBox.value;
 				if (isNaN(raw)) return;

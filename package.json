@@ -26,6 +26,7 @@
 		"dev": "bash ./scripts/live-editor.sh",
 		"dev:static": "bash ./scripts/live-editor-static.sh",
 		"dev:legacy": "bash ./scripts/live-editor-legacy.sh",
+		"dev:ui": "bun --hot scripts/dev-ui.ts",
 		"lint": "bash ./scripts/lint.sh",
 		"lint:baseline": "UPDATE_LINT_BASELINE=1 bash ./scripts/lint.sh",
 		"check:imports": "bun scripts/check-import-boundaries.ts",

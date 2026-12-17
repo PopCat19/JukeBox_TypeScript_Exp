@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Purpose: Host the dev-only slider row preview. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JukeBox Slider Row Preview</title>
+    <link rel="stylesheet" href="../../website/assets/fonts/google/fonts.css" />
+    <style>
+      body {
+        margin: 0;
+        background: var(--editor-background);
+        color: var(--primary-text);
+        font: var(--font-size-md) var(--font-family);
+      }
+      main {
+        max-width: 40rem;
+        margin-inline: auto;
+        padding: var(--spacing-lg);
+      }
+      h1 {
+        margin: 0 0 var(--spacing-lg);
+        font-size: var(--font-size-2xl);
+      }
+      .preview-controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+        align-items: end;
+        gap: var(--spacing-md);
+        padding: var(--spacing-md);
+        border: var(--border-width-hairline) solid var(--ui-widget-background);
+        border-radius: var(--border-radius-rem-md);
+        margin-block-end: var(--spacing-lg);
+      }
+      .preview-controls label {
+        display: grid;
+        gap: var(--spacing-xs);
+      }
+      .preview-controls select,
+      .preview-controls button {
+        box-sizing: border-box;
+        min-width: 0;
+        min-height: var(--sizing-widget-md);
+        border: var(--border-width-hairline) solid var(--secondary-text);
+        border-radius: var(--border-radius-rem-sm);
+        padding-inline: var(--spacing-sm);
+        background: var(--editor-background);
+        color: var(--primary-text);
+        font: inherit;
+      }
+      .preview-controls input[type="range"] {
+        margin: 0;
+        height: var(--sizing-widget-md);
+        accent-color: var(--indicator-primary);
+      }
+      .preview-controls button {
+        cursor: pointer;
+      }
+      p {
+        color: var(--secondary-text);
+      }
+      .preview-specimen input[type="range"]:focus-visible + div {
+        outline: 2px solid var(--primary-text);
+      }
+      .beepboxEditor.preview-specimen {
+        display: block;
+        box-sizing: content-box;
+        max-width: calc(100% - 2 * var(--border-width-hairline));
+        border: var(--border-width-hairline) solid var(--ui-widget-background);
+        font-family: var(--font-family);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Slider row preview</h1>
+      <p>Hover the row in the inspector and press Enter to copy its computed styles. Press Esc to resume editing.</p>
+    </main>
+    <script type="module" src="./slider-row-preview.ts"></script>
+  </body>
+</html>

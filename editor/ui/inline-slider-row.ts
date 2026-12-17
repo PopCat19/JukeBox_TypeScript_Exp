@@ -34,7 +34,7 @@ import { tipSpan } from "./tip-span";
  */
 export function inlineSliderRow(
 	label: string,
-	onClick: () => void,
+	onClick: (() => void) | undefined,
 	sliderContainer: HTMLElement,
 	inputBox: HTMLInputElement,
 	dropdown?: HTMLButtonElement,

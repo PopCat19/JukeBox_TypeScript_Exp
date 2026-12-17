@@ -45,7 +45,7 @@ export class Slider {
 
 	constructor(
 		public readonly input: HTMLInputElement,
-		private readonly _doc: SongDocument,
+		private readonly _doc: SongDocument | null,
 		private readonly _getChange: ((oldValue: number, newValue: number) => Change) | null,
 		midTick: boolean,
 		defaultValue?: number,
@@ -179,6 +179,7 @@ export class Slider {
 	// ── Event handlers ──
 
 	private _whenInput = (): void => {
+		if (!this._doc) return;
 		const continuingProspectiveChange: boolean = this._doc.lastChangeWas(this._change);
 		if (!continuingProspectiveChange) this._oldValue = this._value;
 		if (this._getChange != null) {
@@ -188,7 +189,7 @@ export class Slider {
 	};
 
 	private _whenChange = (): void => {
-		if (this._getChange != null) {
+		if (this._doc && this._getChange != null) {
 			this._doc.record(this._change!);
 			this._change = null;
 		}
@@ -289,7 +290,7 @@ export class Slider {
 	// ── Double-click reset ──
 
 	private _onDoubleClick = (): void => {
-		if (!this._doc.prefs.doubleClickSliderReset) return;
+		if (!this._doc?.prefs.doubleClickSliderReset) return;
 		if (this._getChange == null) return;
 		const oldValue = this._value;
 		const newValue = this._defaultValue;
@@ -337,7 +338,7 @@ export interface RangeSliderOptions {
 }
 
 export function rangeSlider(
-	doc: SongDocument,
+	doc: SongDocument | null,
 	getChange: ((oldValue: number, newValue: number) => Change) | null,
 	min: number,
 	max: number,
